@@ -1,0 +1,118 @@
+{
+  "updated": "2025-10-19T12:39:22.608361",
+  "currency": "RON",
+  "products": [
+    {
+      "id": "adam-classic",
+      "title": "Adam – Clasic",
+      "collection": "Adam",
+      "priceRON": 199,
+      "inventory": 120,
+      "images": [
+        "/media/adam/classic-1.jpg",
+        "/media/adam/classic-2.jpg"
+      ],
+      "tags": [
+        "cadou",
+        "clasic"
+      ],
+      "sku": "AD-CL-001"
+    },
+    {
+      "id": "adam-heritage",
+      "title": "Adam – Heritage",
+      "collection": "Adam",
+      "priceRON": 239,
+      "inventory": 44,
+      "images": [
+        "/media/adam/heritage-1.jpg",
+        "/media/adam/heritage-2.jpg"
+      ],
+      "tags": [
+        "traditional",
+        "heritage"
+      ],
+      "sku": "AD-HT-002"
+    },
+    {
+      "id": "adam-festive",
+      "title": "Adam – Festive",
+      "collection": "Adam",
+      "priceRON": 259,
+      "inventory": 0,
+      "images": [
+        "/media/adam/festive-1.jpg",
+        "/media/adam/festive-2.jpg"
+      ],
+      "tags": [
+        "festiv",
+        "cadou"
+      ],
+      "sku": "AD-FE-003"
+    },
+    {
+      "id": "eva-classic",
+      "title": "Eva – Clasic",
+      "collection": "Eva",
+      "priceRON": 199,
+      "inventory": 98,
+      "images": [
+        "/media/eva/classic-1.jpg",
+        "/media/eva/classic-2.jpg"
+      ],
+      "tags": [
+        "cadou",
+        "clasic"
+      ],
+      "sku": "EV-CL-101"
+    },
+    {
+      "id": "eva-heritage",
+      "title": "Eva – Heritage",
+      "collection": "Eva",
+      "priceRON": 239,
+      "inventory": 37,
+      "images": [
+        "/media/eva/heritage-1.jpg",
+        "/media/eva/heritage-2.jpg"
+      ],
+      "tags": [
+        "traditional",
+        "heritage"
+      ],
+      "sku": "EV-HT-102"
+    },
+    {
+      "id": "eva-festive",
+      "title": "Eva – Festive",
+      "collection": "Eva",
+      "priceRON": 259,
+      "inventory": 12,
+      "images": [
+        "/media/eva/festive-1.jpg",
+        "/media/eva/festive-2.jpg"
+      ],
+      "tags": [
+        "festiv",
+        "cadou"
+      ],
+      "sku": "EV-FE-103"
+    },
+    {
+      "id": "set-adam-eva-classic",
+      "title": "Set Adam & Eva – Clasic",
+      "collection": "Seturi",
+      "priceRON": 379,
+      "inventory": 20,
+      "images": [
+        "/media/seturi/classic-1.jpg",
+        "/media/seturi/classic-2.jpg"
+      ],
+      "tags": [
+        "set",
+        "cadou"
+      ],
+      "sku": "SET-CL-201"
+    }
+  ]
+}

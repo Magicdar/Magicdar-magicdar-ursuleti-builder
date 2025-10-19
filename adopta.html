@@ -1,0 +1,66 @@
+<!doctype html><html lang="ro"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Adoptă – MagicDar</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head><body>
+
+<header class="header">
+  <div class="container inner">
+    <div class="brand">🧸 MagicDar</div>
+    <nav class="nav">
+      <a href="index.html">Acasă</a>
+      <a href="povesti.html">Povești</a>
+      <a href="ceremonie.html">Ceremonie</a>
+      <a href="adopta.html">Adoptă</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div id="google_translate_element"></div>
+  </div>
+</header>
+
+
+<section class="section container">
+  <h2>Adoptă</h2>
+  <div id="grid" class="grid"></div>
+</section>
+<script src="assets/currency.js"></script>
+<script src="assets/stock-badge.js"></script>
+<script>
+(async function(){
+  const res = await fetch('assets/products.json');
+  const data = await res.json();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  data.products.forEach(function(item){
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.setAttribute('data-price-ron', item.priceRON);
+    el.innerHTML = ''
+      + '<img src="' + ((item.images && item.images[0]) || 'media/placeholder.jpg') + '" alt="' + item.title + '" />'
+      + '<h3>' + item.title + '</h3>'
+      + '<div class="price"><strong>' + item.priceRON + ' RON</strong> <span data-price-eur></span></div>'
+      + '<div class="badge" data-stock-qty="' + item.inventory + '"></div>'
+      + '<a class="cta" href="p.html?id=' + item.id + '">Adoptă acum</a>';
+    grid.appendChild(el);
+  });
+})();
+</script>
+
+
+<footer class="footer">
+  <div class="container inner">
+    <div class="small">© 2025 MagicDar • Livrare RO & UE • Retur 14 zile • 0744 730 349</div>
+    <div class="small"><a href="#">Termeni</a> • <a href="#">Confidențialitate</a></div>
+  </div>
+</footer>
+
+
+<div id="google_translate_element"></div>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({pageLanguage:'ro',includedLanguages:'en,fr,de,it',autoDisplay:false},'google_translate_element');
+  }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body></html>

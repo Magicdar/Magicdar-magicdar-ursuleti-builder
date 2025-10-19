@@ -1,0 +1,77 @@
+<!doctype html><html lang="ro"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Produs – MagicDar</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head><body>
+
+<header class="header">
+  <div class="container inner">
+    <div class="brand">🧸 MagicDar</div>
+    <nav class="nav">
+      <a href="index.html">Acasă</a>
+      <a href="povesti.html">Povești</a>
+      <a href="ceremonie.html">Ceremonie</a>
+      <a href="adopta.html">Adoptă</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div id="google_translate_element"></div>
+  </div>
+</header>
+
+
+<section class="section container" id="pdp">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;">
+    <div><img id="pimg" src="" alt="" style="width:100%;border-radius:16px;" /></div>
+    <div>
+      <h1 id="ptitle"></h1>
+      <div id="pprice" class="price" data-price-ron="">
+        <strong id="prron"></strong> <span data-price-eur></span>
+      </div>
+      <div class="badge" id="pstock" data-stock-qty=""></div>
+      <a class="cta" href="#checkout">Adoptă acum</a>
+      <ul style="margin-top:12px;">
+        <li>✅ Produs în stoc – livrare imediată</li>
+        <li>📦 Livrare România & UE</li>
+        <li>🔁 Retur 14 zile</li>
+        <li>📞 0744 730 349 • ✉️ răspundem în 2 ore</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script src="assets/currency.js"></script>
+<script src="assets/stock-badge.js"></script>
+<script>
+(async function(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const res = await fetch('assets/products.json');
+  const data = await res.json();
+  const p = data.products.find(function(x){ return x.id === id; });
+  if (!p) { document.getElementById('pdp').innerHTML = '<p>Produsul nu a fost găsit.</p>'; return; }
+  document.getElementById('pimg').src = (p.images && p.images[0]) || 'media/placeholder.jpg';
+  document.getElementById('pimg').alt = p.title;
+  document.getElementById('ptitle').textContent = p.title;
+  document.getElementById('prron').textContent = p.priceRON + ' RON';
+  document.getElementById('pprice').setAttribute('data-price-ron', p.priceRON);
+  document.getElementById('pstock').setAttribute('data-stock-qty', p.inventory);
+})();
+</script>
+
+
+<footer class="footer">
+  <div class="container inner">
+    <div class="small">© 2025 MagicDar • Livrare RO & UE • Retur 14 zile • 0744 730 349</div>
+    <div class="small"><a href="#">Termeni</a> • <a href="#">Confidențialitate</a></div>
+  </div>
+</footer>
+
+
+<div id="google_translate_element"></div>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({pageLanguage:'ro',includedLanguages:'en,fr,de,it',autoDisplay:false},'google_translate_element');
+  }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body></html>
